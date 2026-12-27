@@ -1,0 +1,27 @@
+import 'package:json_annotation/json_annotation.dart';
+
+import 'category.dart';
+
+part 'category.g.dart';
+
+@JsonSerializable()
+class Category {
+  const Category({
+    required this.id,
+    required this.name,
+    this.slug,
+    this.parent,
+  });
+
+  factory Category.fromJson(Map<String, Object?> json) =>
+      _$CategoryFromJson(json);
+
+  final String id;
+  final String name;
+  final String? slug;
+
+  /// Circular reference for nested categories
+  final Category? parent;
+
+  Map<String, Object?> toJson() => _$CategoryToJson(this);
+}

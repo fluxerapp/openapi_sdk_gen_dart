@@ -1,0 +1,25 @@
+import 'package:json_annotation/json_annotation.dart';
+
+import 'comment.dart';
+import 'comment_search_result_type_type.dart';
+import 'search_result.dart';
+
+part 'comment_search_result.g.dart';
+
+@JsonSerializable()
+class CommentSearchResult {
+  const CommentSearchResult({
+    required this.type,
+    required this.comment,
+    this.score,
+  });
+
+  factory CommentSearchResult.fromJson(Map<String, Object?> json) =>
+      _$CommentSearchResultFromJson(json);
+
+  final CommentSearchResultTypeType type;
+  final Comment comment;
+  final double? score;
+
+  Map<String, Object?> toJson() => _$CommentSearchResultToJson(this);
+}

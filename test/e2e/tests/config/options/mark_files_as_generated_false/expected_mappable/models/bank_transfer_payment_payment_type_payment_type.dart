@@ -1,0 +1,26 @@
+import 'package:dart_mappable/dart_mappable.dart';
+
+part 'bank_transfer_payment_payment_type_payment_type.mapper.dart';
+
+@MappableEnum(defaultValue: 'unknown')
+enum BankTransferPaymentPaymentTypePaymentType {
+  @MappableValue('bank_transfer')
+  bankTransfer,
+
+  @MappableValue('unknown')
+  unknown;
+
+  String toJson() => toValue() ?? 'null';
+
+  @override
+  String toString() => toValue().toString();
+
+  /// Returns all defined enum values excluding the unknown value.
+  static List<BankTransferPaymentPaymentTypePaymentType> get $valuesDefined =>
+      values
+          .where(
+            (value) =>
+                value != BankTransferPaymentPaymentTypePaymentType.unknown,
+          )
+          .toList();
+}

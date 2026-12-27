@@ -1,0 +1,25 @@
+// coverage:ignore-file
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, unused_import, invalid_annotation_target, unnecessary_import
+
+import 'package:dart_mappable/dart_mappable.dart';
+
+part 'dog_type_type.mapper.dart';
+
+@MappableEnum(defaultValue: 'unknown')
+enum DogTypeType {
+  @MappableValue('Dog')
+  dog,
+
+  @MappableValue('unknown')
+  unknown;
+
+  String toJson() => toValue() ?? 'null';
+
+  @override
+  String toString() => toValue().toString();
+
+  /// Returns all defined enum values excluding the unknown value.
+  static List<DogTypeType> get $valuesDefined =>
+      values.where((value) => value != DogTypeType.unknown).toList();
+}

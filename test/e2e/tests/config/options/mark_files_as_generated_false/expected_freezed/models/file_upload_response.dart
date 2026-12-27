@@ -1,0 +1,19 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'file_upload_response.freezed.dart';
+part 'file_upload_response.g.dart';
+
+@Freezed()
+abstract class FileUploadResponse with _$FileUploadResponse {
+  const factory FileUploadResponse({
+    required String id,
+    required String url,
+    required String filename,
+    required int size,
+    String? mimeType,
+    DateTime? uploadedAt,
+  }) = _FileUploadResponse;
+
+  factory FileUploadResponse.fromJson(Map<String, Object?> json) =>
+      _$FileUploadResponseFromJson(json);
+}

@@ -1,0 +1,31 @@
+import 'package:dart_mappable/dart_mappable.dart';
+
+part 'internal_health_check_response_status_status.mapper.dart';
+
+@MappableEnum(defaultValue: 'unknown')
+enum InternalHealthCheckResponseStatusStatus {
+  @MappableValue('healthy')
+  healthy,
+
+  @MappableValue('degraded')
+  degraded,
+
+  @MappableValue('unhealthy')
+  unhealthy,
+
+  @MappableValue('unknown')
+  unknown;
+
+  String toJson() => toValue() ?? 'null';
+
+  @override
+  String toString() => toValue().toString();
+
+  /// Returns all defined enum values excluding the unknown value.
+  static List<InternalHealthCheckResponseStatusStatus> get $valuesDefined =>
+      values
+          .where(
+            (value) => value != InternalHealthCheckResponseStatusStatus.unknown,
+          )
+          .toList();
+}

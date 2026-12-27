@@ -1,0 +1,23 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'create_comment_request.g.dart';
+
+@JsonSerializable()
+class CreateCommentRequest {
+  const CreateCommentRequest({
+    required this.content,
+    required this.authorId,
+    this.postId,
+    this.parentId,
+  });
+
+  factory CreateCommentRequest.fromJson(Map<String, Object?> json) =>
+      _$CreateCommentRequestFromJson(json);
+
+  final String content;
+  final String authorId;
+  final String? postId;
+  final String? parentId;
+
+  Map<String, Object?> toJson() => _$CreateCommentRequestToJson(this);
+}

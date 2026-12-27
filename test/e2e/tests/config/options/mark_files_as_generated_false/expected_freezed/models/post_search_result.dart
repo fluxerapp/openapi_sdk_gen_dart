@@ -1,0 +1,21 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import 'post_model.dart';
+import 'post_search_result_type_type.dart';
+import 'search_result.dart';
+
+part 'post_search_result.freezed.dart';
+part 'post_search_result.g.dart';
+
+@Freezed()
+abstract class PostSearchResult with _$PostSearchResult {
+  const factory PostSearchResult({
+    required PostSearchResultTypeType type,
+    required PostModel post,
+    double? score,
+    List<String>? highlights,
+  }) = _PostSearchResult;
+
+  factory PostSearchResult.fromJson(Map<String, Object?> json) =>
+      _$PostSearchResultFromJson(json);
+}

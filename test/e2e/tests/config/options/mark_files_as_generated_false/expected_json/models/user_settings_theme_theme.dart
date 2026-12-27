@@ -1,0 +1,30 @@
+import 'package:json_annotation/json_annotation.dart';
+
+@JsonEnum()
+enum UserSettingsThemeTheme {
+  @JsonValue('light')
+  light('light'),
+  @JsonValue('dark')
+  dark('dark'),
+  @JsonValue('auto')
+  auto('auto'),
+
+  /// Default value for all unparsed values, allows backward compatibility when adding new values on the backend.
+  $unknown(null);
+
+  const UserSettingsThemeTheme(this.json);
+
+  factory UserSettingsThemeTheme.fromJson(String json) =>
+      values.firstWhere((e) => e.json == json, orElse: () => $unknown);
+
+  final String? json;
+
+  String toJson() => json ?? 'null';
+
+  @override
+  String toString() => json ?? super.toString();
+
+  /// Returns all defined enum values excluding the $unknown value.
+  static List<UserSettingsThemeTheme> get $valuesDefined =>
+      values.where((value) => value != $unknown).toList();
+}

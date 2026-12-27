@@ -1,0 +1,26 @@
+import 'package:json_annotation/json_annotation.dart';
+
+@JsonEnum()
+enum PostSearchResultTypeType {
+  @JsonValue('post')
+  post('post'),
+
+  /// Default value for all unparsed values, allows backward compatibility when adding new values on the backend.
+  $unknown(null);
+
+  const PostSearchResultTypeType(this.json);
+
+  factory PostSearchResultTypeType.fromJson(String json) =>
+      values.firstWhere((e) => e.json == json, orElse: () => $unknown);
+
+  final String? json;
+
+  String toJson() => json ?? 'null';
+
+  @override
+  String toString() => json ?? super.toString();
+
+  /// Returns all defined enum values excluding the $unknown value.
+  static List<PostSearchResultTypeType> get $valuesDefined =>
+      values.where((value) => value != $unknown).toList();
+}

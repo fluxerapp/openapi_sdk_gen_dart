@@ -1,0 +1,13 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'search_request.freezed.dart';
+part 'search_request.g.dart';
+
+@Freezed()
+abstract class SearchRequest with _$SearchRequest {
+  const factory SearchRequest({String? query, Map<String, String>? filters}) =
+      _SearchRequest;
+
+  factory SearchRequest.fromJson(Map<String, Object?> json) =>
+      _$SearchRequestFromJson(json);
+}

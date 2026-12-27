@@ -1,0 +1,26 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+@JsonEnum()
+enum CryptoPaymentPaymentTypePaymentType {
+  @JsonValue('crypto')
+  crypto('crypto'),
+
+  /// Default value for all unparsed values, allows backward compatibility when adding new values on the backend.
+  $unknown(null);
+
+  const CryptoPaymentPaymentTypePaymentType(this.json);
+
+  factory CryptoPaymentPaymentTypePaymentType.fromJson(String json) =>
+      values.firstWhere((e) => e.json == json, orElse: () => $unknown);
+
+  final String? json;
+
+  String toJson() => json ?? 'null';
+
+  @override
+  String toString() => json ?? super.toString();
+
+  /// Returns all defined enum values excluding the $unknown value.
+  static List<CryptoPaymentPaymentTypePaymentType> get $valuesDefined =>
+      values.where((value) => value != $unknown).toList();
+}

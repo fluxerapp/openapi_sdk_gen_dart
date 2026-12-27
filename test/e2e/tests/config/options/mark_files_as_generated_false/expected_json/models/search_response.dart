@@ -1,0 +1,17 @@
+import 'package:json_annotation/json_annotation.dart';
+
+import 'search_result.dart';
+
+part 'search_response.g.dart';
+
+@JsonSerializable()
+class SearchResponse {
+  const SearchResponse({this.results});
+
+  factory SearchResponse.fromJson(Map<String, Object?> json) =>
+      _$SearchResponseFromJson(json);
+
+  final List<SearchResult>? results;
+
+  Map<String, Object?> toJson() => _$SearchResponseToJson(this);
+}

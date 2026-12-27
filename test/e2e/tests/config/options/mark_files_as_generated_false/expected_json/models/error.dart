@@ -1,0 +1,26 @@
+import 'package:json_annotation/json_annotation.dart';
+
+import 'error_details.dart';
+
+part 'error.g.dart';
+
+@JsonSerializable()
+class Error {
+  const Error({
+    required this.code,
+    required this.message,
+    this.details,
+    this.timestamp,
+    this.requestId,
+  });
+
+  factory Error.fromJson(Map<String, Object?> json) => _$ErrorFromJson(json);
+
+  final String code;
+  final String message;
+  final List<ErrorDetails>? details;
+  final DateTime? timestamp;
+  final String? requestId;
+
+  Map<String, Object?> toJson() => _$ErrorToJson(this);
+}

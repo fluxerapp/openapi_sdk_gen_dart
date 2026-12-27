@@ -1,0 +1,31 @@
+import 'package:dart_mappable/dart_mappable.dart';
+
+part 'user_role.mapper.dart';
+
+/// User role enumeration
+@MappableEnum(defaultValue: 'unknown')
+enum UserRole {
+  @MappableValue('admin')
+  admin,
+
+  @MappableValue('moderator')
+  moderator,
+
+  @MappableValue('user')
+  user,
+
+  @MappableValue('guest')
+  guest,
+
+  @MappableValue('unknown')
+  unknown;
+
+  String toJson() => toValue() ?? 'null';
+
+  @override
+  String toString() => toValue().toString();
+
+  /// Returns all defined enum values excluding the unknown value.
+  static List<UserRole> get $valuesDefined =>
+      values.where((value) => value != UserRole.unknown).toList();
+}

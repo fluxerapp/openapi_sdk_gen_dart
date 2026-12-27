@@ -1,0 +1,27 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'update_user_request.g.dart';
+
+@JsonSerializable()
+class UpdateUserRequest {
+  const UpdateUserRequest({
+    required this.email,
+    required this.username,
+    this.firstName,
+    this.lastName,
+    this.age,
+    this.bio,
+  });
+
+  factory UpdateUserRequest.fromJson(Map<String, Object?> json) =>
+      _$UpdateUserRequestFromJson(json);
+
+  final String email;
+  final String username;
+  final String? firstName;
+  final String? lastName;
+  final int? age;
+  final String? bio;
+
+  Map<String, Object?> toJson() => _$UpdateUserRequestToJson(this);
+}

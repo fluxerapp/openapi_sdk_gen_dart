@@ -1,0 +1,14 @@
+.dart_tool/
+.packages
+build/
+.idea
+**/generated_files/**
+.DS_Store
+
+test_project/
+test/builder/.dart_tool/
+test/builder/lib/
+test/builder/.packages
+test/e2e/tests/schemas/generated/
+test/builders/
+test/generated/
